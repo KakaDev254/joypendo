@@ -272,8 +272,8 @@ export const INDUSTRIES = [
   },
   {
     title: 'Construction',
-    image: 'https://images.unsplash.com/photo-1541888946425-d09bb18086f6?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Construction site with engineers and project infrastructure',
+    image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Construction site with cranes and building structure under development',
   },
   {
     title: 'Corporate Organisations',
