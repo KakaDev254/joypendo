@@ -17,12 +17,12 @@ export default function Footer() {
             <a
               href="#home"
               aria-label="Joypendo Consultancy home"
-              className="inline-flex items-center bg-white rounded-md px-3 py-2"
+              className="inline-flex items-center"
             >
               <img
-                src="/logo.png"
+                src="/white_logo.png"
                 alt="Joypendo Consultancy"
-                className="h-10 w-auto max-w-[180px] object-contain"
+                className="h-12 w-auto max-w-[220px] object-contain"
               />
             </a>
 

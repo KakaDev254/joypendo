@@ -16,16 +16,20 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white shadow-sm' : 'bg-ink/90 backdrop-blur-sm'
+        scrolled ? 'bg-white shadow-sm' : 'bg-[#1D3447]/90 backdrop-blur-sm'
       }`}
     >
       <div className="container-x flex h-20 items-center justify-between gap-4">
-        {/* Logo — natural aspect, no clipping */}
-        <a href="#home" aria-label="Joypendo home" className="flex items-center shrink-0">
+        {/* Logo — swaps white/dark based on scroll, no pill */}
+        <a
+          href="#home"
+          aria-label="Joypendo Consultancy home"
+          className="flex items-center shrink-0"
+        >
           <img
-            src="/logo.png"
-            alt="Joypendo"
-            className="h-12 w-auto max-w-[180px] object-contain sm:h-14 sm:max-w-[220px]"
+            src={scrolled ? '/white_logo.png' : '/logo.png'}
+            alt="Joypendo Consultancy"
+            className="h-12 sm:h-14 w-auto max-w-[220px] sm:max-w-[260px] object-contain"
           />
         </a>
 
@@ -36,8 +40,8 @@ export default function Navbar() {
               href={item.href}
               className={`text-sm font-medium transition ${
                 scrolled
-                  ? 'text-charcoal hover:text-navy'
-                  : 'text-white/90 hover:text-gold'
+                  ? 'text-[#243B4E] hover:text-[#355872]'
+                  : 'text-white/90 hover:text-[#9CD5FF]'
               }`}
             >
               {item.label}
@@ -53,7 +57,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className={`lg:hidden shrink-0 ${scrolled ? 'text-ink' : 'text-white'}`}
+          className={`lg:hidden shrink-0 ${scrolled ? 'text-[#1D3447]' : 'text-white'}`}
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -69,7 +73,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="py-3 px-2 text-charcoal font-medium hover:text-navy"
+                className="py-3 px-2 text-[#243B4E] font-medium hover:text-[#355872]"
               >
                 {item.label}
               </a>
