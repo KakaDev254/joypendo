@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import ServiceDetail from './pages/ServiceDetail'
+import WhatsAppFloat from './components/WhatsAppFloat'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
+       <WhatsAppFloat />
     </BrowserRouter>
   )
 }
