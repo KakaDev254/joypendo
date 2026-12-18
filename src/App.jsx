@@ -1,30 +1,39 @@
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Intro from './components/Intro'
-import Services from './components/Services'
-import WhyChoose from './components/WhyChoose'
-import Approach from './components/Approach'
-import Industries from './components/Industries'
-import Insights from './components/Insights'
-import Contact from './components/Contact'
 import Footer from './components/Footer'
+import Home from './pages/Home'
+import ServiceDetail from './pages/ServiceDetail'
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (hash) {
+      // Wait a tick so the target section renders, then scroll to it
+      setTimeout(() => {
+        const el = document.querySelector(hash)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 100)
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+  }, [pathname, hash])
+
+  return null
+}
 
 export default function App() {
   return (
-    <>
+    <BrowserRouter>
+      <ScrollManager />
       <Navbar />
-      <main>
-        <Hero />
-        <Intro />
-        <Services />
-        <WhyChoose />
-        <Approach />
-        <Industries />
-        <Contact />
-        <Insights />
-        
-      </main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/services/:slug" element={<ServiceDetail />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
       <Footer />
-    </>
+    </BrowserRouter>
   )
 }

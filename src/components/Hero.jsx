@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ChevronDown, ArrowRight } from 'lucide-react'
 import { HERO_SLIDES } from '../data/site'
 
@@ -44,7 +45,7 @@ export default function Hero() {
       <div className="container-x relative z-10 pt-32 pb-32 text-white">
         <p className="eyebrow mb-8 flex items-center gap-3 text-gold">
           <span className="inline-block h-3.5 w-px bg-current" aria-hidden="true" />
-          Accounting · Tax · Audit · Advisory
+          Accounting · Tax · Audit · Compliance · Advisory
         </p>
 
         <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-[-0.02em] max-w-3xl">
@@ -55,21 +56,22 @@ export default function Hero() {
         </h1>
 
         <p className="mt-6 max-w-xl text-base sm:text-lg text-white/75 leading-relaxed">
-          Tax, accounting, audit and stock management — structured for clarity and growth.
+          Tax, accounting, audit, compliance, licensing and stock management —
+          structured for clarity and sustainable growth.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <a href="#services" className="hero-primary-btn group">
+          <Link to="/#services" className="hero-primary-btn group">
             Explore Services
             <ArrowRight
               size={17}
               aria-hidden="true"
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
-          </a>
-          <a href="#contact" className="hero-secondary-btn">
+          </Link>
+          <Link to="/#contact" className="hero-secondary-btn">
             Talk to Us
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -91,13 +93,13 @@ export default function Hero() {
       </div>
 
       {/* Scroll cue */}
-      <a
-        href="#about"
+      <Link
+        to="/#about"
         aria-label="Scroll to about section"
         className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 text-white/60 transition hover:text-white sm:block"
       >
         <ChevronDown size={24} strokeWidth={1.5} className="animate-bounce" />
-      </a>
+      </Link>
     </section>
   )
 }

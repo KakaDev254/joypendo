@@ -11,9 +11,9 @@ export default function Industries() {
             Sectors we are positioned to support.
           </h2>
           <p className="mt-4 text-charcoal/75 leading-relaxed">
-            We work with organisations across a range of sectors, adapting our
-            accounting, tax, auditing and stock management support to how each
-            business operates.
+            We work with organisations across a range of sectors — adapting our
+            accounting, tax, auditing, compliance and stock management support to how
+            each business operates.
           </p>
         </Reveal>
 

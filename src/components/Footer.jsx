@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Linkedin, Twitter, Facebook } from './BrandIcons'
 import { NAV, SERVICES, CONTACT } from '../data/site'
@@ -14,17 +15,17 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4">
-            <a
-              href="#home"
+            <Link
+              to="/#home"
               aria-label="Joypendo Consultancy home"
               className="inline-flex items-center"
             >
               <img
-                src="/white_logo.png"
+                src="/logo.png"
                 alt="Joypendo Consultancy"
                 className="h-12 w-auto max-w-[220px] object-contain"
               />
-            </a>
+            </Link>
 
             <p className="mt-5 text-sm leading-relaxed max-w-sm">
               Joypendo Consultancy is a professional accounting, tax, auditing and
@@ -68,12 +69,12 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               {NAV.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
+                  <Link
+                    to={item.href}
                     className="hover:text-[#9CD5FF] transition"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -89,13 +90,13 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3 text-sm">
               {SERVICES.map((s) => (
-                <li key={s.title}>
-                  <a
-                    href="#services"
+                <li key={s.slug}>
+                  <Link
+                    to={`/services/${s.slug}`}
                     className="hover:text-[#9CD5FF] transition"
                   >
                     {s.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

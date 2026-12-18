@@ -1,10 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Send, MessageCircle, Mail, MapPin } from 'lucide-react'
 import { CONTACT, SERVICES } from '../data/site'
 import Reveal from './Reveal'
 
 export default function Contact() {
   const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'error'
+  const location = useLocation()
+  const serviceRef = useRef(null)
+
+  // Pre-select a service when navigated from a Service Detail page
+  useEffect(() => {
+    const preselected = location.state?.preselectService
+    if (preselected && serviceRef.current) {
+      serviceRef.current.value = preselected
+    }
+  }, [location.state])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -34,6 +45,7 @@ export default function Contact() {
       if (res.ok) {
         setStatus('sent')
         form.reset()
+        if (serviceRef.current) serviceRef.current.value = ''
       } else {
         throw new Error('Submission failed')
       }
@@ -42,6 +54,7 @@ export default function Contact() {
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         setStatus('sent')
         form.reset()
+        if (serviceRef.current) serviceRef.current.value = ''
       } else {
         setStatus('error')
       }
@@ -151,11 +164,12 @@ export default function Contact() {
                   id="service"
                   name="service"
                   required
+                  ref={serviceRef}
                   className="w-full rounded-md border border-slate-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-[#1D3447]"
                 >
                   <option value="">Select a service</option>
                   {SERVICES.map((s) => (
-                    <option key={s.title} value={s.title}>
+                    <option key={s.slug} value={s.title}>
                       {s.title}
                     </option>
                   ))}

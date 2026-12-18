@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { SERVICES } from '../data/site'
 import Reveal from './Reveal'
@@ -15,7 +16,7 @@ export default function Services() {
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 90} className="h-full">
+            <Reveal key={s.slug} delay={i * 90} className="h-full">
               <article className="group h-full bg-white border border-slate-200/70 rounded-lg overflow-hidden flex flex-col hover:border-emerald/60 hover:shadow-xl hover:shadow-navy/5 transition duration-300">
                 {/* Image header */}
                 <div className="relative h-44 overflow-hidden">
@@ -50,8 +51,8 @@ export default function Services() {
                     ))}
                   </ul>
 
-                  <a
-                    href="#contact"
+                  <Link
+                    to={`/services/${s.slug}`}
                     className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-emerald transition-colors"
                   >
                     Learn More
@@ -60,7 +61,7 @@ export default function Services() {
                       aria-hidden="true"
                       className="transition-transform duration-300 group-hover:translate-x-1"
                     />
-                  </a>
+                  </Link>
                 </div>
               </article>
             </Reveal>
