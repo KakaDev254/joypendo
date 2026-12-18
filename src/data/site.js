@@ -38,6 +38,7 @@ export const SERVICES = [
       'Tax planning and advisory',
       'Tax compliance reviews',
       'Tax records and documentation management',
+      'Compliance documents registration & compliance (VAT registration, TCC, etc.)',
     ],
   },
   {
@@ -55,6 +56,7 @@ export const SERVICES = [
       'Intercompany accounting and postings',
       'Financial record management',
       'Reconciliation and bookkeeping',
+      'Payroll management',
     ],
   },
   {
@@ -87,6 +89,37 @@ export const SERVICES = [
       'Inventory reporting',
       'Stock records management',
       'Inventory control processes',
+    ],
+  },
+  {
+    icon: 'FileCheck2',
+    title: 'Business Compliance & Licensing',
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Business registration and compliance documentation',
+    description:
+      'End-to-end support for business registration, statutory licenses and construction compliance documentation.',
+    items: [
+      'Business registration support',
+      'Processing of business licenses',
+      'Tafuta Kizungu / statutory registrations',
+      'NCA documents processing & assistance (construction)',
+      'Regulatory compliance advisory',
+      'License renewals and documentation',
+    ],
+  },
+  {
+    icon: 'GraduationCap',
+    title: 'Financial & Tax Literacy Training',
+    image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Professional training session on financial literacy',
+    description:
+      'Practical training sessions that equip business owners and teams with financial and tax knowledge.',
+    items: [
+      'Financial literacy for business owners',
+      'Tax compliance awareness training',
+      'Bookkeeping and record-keeping basics',
+      'Cash flow and budgeting fundamentals',
+      'Staff financial management workshops',
     ],
   },
 ]
@@ -122,21 +155,23 @@ export const WHY = [
     title: 'Client-Centred Support',
     text: 'Responsive guidance and continued partnership.',
   },
-  
 ]
 
 export const WHY_IMAGE = {
   src: 'https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=1200&q=80',
   alt: 'Business advisors reviewing financial performance in a modern office',
 }
+
 export const WHY_TAGLINE = {
   label: 'Our Commitment',
   text: 'Practical financial guidance built on accuracy, transparency and accountability.',
 }
+
 export const WHY_BANNER = {
   src: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=80',
   alt: 'Modern corporate office interior with natural light',
 }
+
 export const APPROACH = [
   {
     step: '01',
@@ -159,6 +194,7 @@ export const APPROACH = [
     text: 'Provide continued guidance and support to improve financial management.',
   },
 ]
+
 export const INDUSTRIES = [
   {
     title: 'SMEs and Growing Businesses',
@@ -181,11 +217,17 @@ export const INDUSTRIES = [
     alt: 'Industrial manufacturing and distribution facility',
   },
   {
+    title: 'Construction',
+    image: 'https://images.unsplash.com/photo-1541888946425-d09bb18086f6?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Construction site with engineers and project infrastructure',
+  },
+  {
     title: 'Corporate Organisations',
     image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
     alt: 'Corporate office building',
   },
 ]
+
 export const INSIGHTS = [
   {
     category: 'Tax Updates',
@@ -212,11 +254,13 @@ export const INSIGHTS = [
     alt: 'Team reviewing financial reports at a table',
   },
 ]
-// Placeholders — replace with real client details when available
+
 export const CONTACT = {
-  phone: '+254 700 000 000',
-  whatsapp: '254700000000',
-  email: 'info@joypendo.co.ke',
+  companyName: 'Joypendo Consultancy',
+  phone: '+254 721 525 267',
+  whatsapp: '254721525267',
+  email: 'nguthujoyous@gmail.com',
+  altEmail: 'info@joypendo.co.ke',
   location: 'Nairobi, Kenya (office location placeholder)',
   social: {
     linkedin: '#',

@@ -13,9 +13,9 @@ export default function Services() {
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 90}>
+            <Reveal key={s.title} delay={i * 90} className="h-full">
               <article className="group h-full bg-white border border-slate-200/70 rounded-lg overflow-hidden flex flex-col hover:border-emerald/60 hover:shadow-xl hover:shadow-navy/5 transition duration-300">
                 {/* Image header */}
                 <div className="relative h-44 overflow-hidden">
@@ -39,7 +39,7 @@ export default function Services() {
                   </p>
 
                   <ul className="mt-5 space-y-2 text-sm text-charcoal/75 flex-1">
-                    {s.items.slice(0, 4).map((it) => (
+                    {s.items.slice(0, 5).map((it) => (
                       <li key={it} className="flex gap-2.5 items-start">
                         <span
                           className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald shrink-0"

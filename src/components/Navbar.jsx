@@ -23,7 +23,7 @@ export default function Navbar() {
         {/* Logo — natural aspect, no clipping */}
         <a href="#home" aria-label="Joypendo home" className="flex items-center shrink-0">
           <img
-            src="/logo.svg"
+            src="/logo.png"
             alt="Joypendo"
             className="h-12 w-auto max-w-[180px] object-contain sm:h-14 sm:max-w-[220px]"
           />

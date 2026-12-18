@@ -16,20 +16,20 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <a
               href="#home"
-              aria-label="Joypendo home"
+              aria-label="Joypendo Consultancy home"
               className="inline-flex items-center bg-white rounded-md px-3 py-2"
             >
               <img
-                src="/logo.svg"
-                alt="Joypendo"
+                src="/logo.png"
+                alt="Joypendo Consultancy"
                 className="h-10 w-auto max-w-[180px] object-contain"
               />
             </a>
 
             <p className="mt-5 text-sm leading-relaxed max-w-sm">
-              A professional accounting, tax, auditing and business advisory firm
-              helping organisations maintain accurate records, meet obligations and
-              strengthen internal operations.
+              Joypendo Consultancy is a professional accounting, tax, auditing and
+              business advisory firm helping organisations maintain accurate records,
+              meet obligations and strengthen internal operations.
             </p>
 
             <div className="mt-6 flex items-center gap-3">
@@ -110,6 +110,7 @@ export default function Footer() {
               Contact
             </h3>
             <ul className="space-y-3 text-sm">
+              {/* Primary email */}
               <li className="flex items-start gap-3">
                 <Mail
                   size={16}
@@ -124,6 +125,26 @@ export default function Footer() {
                   {CONTACT.email}
                 </a>
               </li>
+
+              {/* Secondary email */}
+              {CONTACT.altEmail && (
+                <li className="flex items-start gap-3">
+                  <Mail
+                    size={16}
+                    style={{ color: '#9CD5FF' }}
+                    className="shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={`mailto:${CONTACT.altEmail}`}
+                    className="hover:text-[#9CD5FF] transition break-all"
+                  >
+                    {CONTACT.altEmail}
+                  </a>
+                </li>
+              )}
+
+              {/* Phone / WhatsApp */}
               <li className="flex items-start gap-3">
                 <Phone
                   size={16}
@@ -140,6 +161,8 @@ export default function Footer() {
                   {CONTACT.phone}
                 </a>
               </li>
+
+              {/* Location */}
               <li className="flex items-start gap-3">
                 <MapPin
                   size={16}
@@ -155,7 +178,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
-          <p>© {YEAR} Joypendo. All rights reserved.</p>
+          <p>© {YEAR} Joypendo Consultancy. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-[#9CD5FF] transition">
               Privacy Policy

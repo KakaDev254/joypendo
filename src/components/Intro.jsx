@@ -29,7 +29,7 @@ export default function Intro() {
             Your Trusted Partner in Financial Management.
           </h2>
           <p className="mt-6 text-charcoal/80 leading-relaxed">
-            Joypendo is a professional firm committed to helping businesses manage
+            Joypendo Consultancy is a professional firm committed to helping businesses manage
             their financial responsibilities with accuracy, transparency and confidence.
           </p>
           <p className="mt-4 text-charcoal/80 leading-relaxed">

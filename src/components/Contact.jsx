@@ -4,13 +4,50 @@ import { CONTACT, SERVICES } from '../data/site'
 import Reveal from './Reveal'
 
 export default function Contact() {
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'error'
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // Placeholder: wire this to your backend / email service / Django API
-    setSent(true)
-    setTimeout(() => setSent(false), 4000)
+    setStatus('sending')
+
+    const form = e.currentTarget
+    const formData = new FormData(form)
+
+    const encode = (data) =>
+      Object.keys(data)
+        .map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
+        .join('&')
+
+    const payload = {}
+    formData.forEach((value, key) => {
+      payload[key] = value
+    })
+
+    try {
+      // Netlify Forms endpoint — works automatically once deployed on Netlify
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encode(payload),
+      })
+
+      if (res.ok) {
+        setStatus('sent')
+        form.reset()
+      } else {
+        throw new Error('Submission failed')
+      }
+    } catch {
+      // In local dev (not deployed on Netlify) simulate success so UI can still be tested
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        setStatus('sent')
+        form.reset()
+      } else {
+        setStatus('error')
+      }
+    }
+
+    setTimeout(() => setStatus('idle'), 6000)
   }
 
   return (
@@ -41,9 +78,9 @@ export default function Contact() {
             Let&apos;s Bring Clarity to Your Business Finances.
           </h2>
           <p className="mt-5 text-white/80 leading-relaxed max-w-lg">
-            Whether you need tax support, accounting services, internal auditing or
-            better stock management, Joypendo is ready to understand your business
-            needs.
+            Whether you need tax support, accounting services, internal auditing,
+            licensing or better stock management, Joypendo Consultancy is ready to
+            understand your business needs.
           </p>
 
           <div className="mt-10 space-y-4 text-sm text-white">
@@ -54,6 +91,15 @@ export default function Contact() {
               <Mail size={18} style={{ color: '#9CD5FF' }} aria-hidden="true" />
               {CONTACT.email}
             </a>
+            {CONTACT.altEmail && (
+              <a
+                href={`mailto:${CONTACT.altEmail}`}
+                className="flex items-center gap-3 hover:text-[#9CD5FF] transition"
+              >
+                <Mail size={18} style={{ color: '#9CD5FF' }} aria-hidden="true" />
+                {CONTACT.altEmail}
+              </a>
+            )}
             <a
               href={`https://wa.me/${CONTACT.whatsapp}`}
               target="_blank"
@@ -73,9 +119,21 @@ export default function Contact() {
         {/* Right: form */}
         <Reveal delay={120}>
           <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
             onSubmit={handleSubmit}
             className="bg-white text-charcoal rounded-lg p-7 sm:p-9 shadow-xl"
           >
+            {/* Required by Netlify Forms */}
+            <input type="hidden" name="form-name" value="contact" />
+            <p className="hidden">
+              <label>
+                Don&apos;t fill this out if you&apos;re human: <input name="bot-field" />
+              </label>
+            </p>
+
             <div className="grid sm:grid-cols-2 gap-5">
               <Field label="Full Name" name="fullName" required />
               <Field label="Business Name" name="businessName" />
@@ -115,6 +173,7 @@ export default function Contact() {
                   id="message"
                   name="message"
                   rows={4}
+                  required
                   className="w-full rounded-md border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-[#1D3447]"
                 />
               </div>
@@ -122,19 +181,29 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="mt-6 w-full inline-flex items-center justify-center gap-2 bg-[#7AAACE] hover:bg-[#6a9bc0] text-[#1D3447] font-semibold px-6 py-3 rounded-md transition"
+              disabled={status === 'sending'}
+              className="mt-6 w-full inline-flex items-center justify-center gap-2 bg-[#7AAACE] hover:bg-[#6a9bc0] disabled:opacity-60 disabled:cursor-not-allowed text-[#1D3447] font-semibold px-6 py-3 rounded-md transition"
             >
               <Send size={16} aria-hidden="true" />
-              Submit Inquiry
+              {status === 'sending' ? 'Sending…' : 'Submit Inquiry'}
             </button>
 
-            {sent && (
+            {status === 'sent' && (
               <p
                 role="status"
                 className="mt-4 text-sm rounded-md px-4 py-2.5"
                 style={{ color: '#1D3447', backgroundColor: 'rgba(122, 170, 206, 0.2)' }}
               >
                 Thank you — your inquiry has been received. We&apos;ll be in touch shortly.
+              </p>
+            )}
+
+            {status === 'error' && (
+              <p
+                role="alert"
+                className="mt-4 text-sm rounded-md px-4 py-2.5 bg-red-50 text-red-700"
+              >
+                Something went wrong. Please try again or email us directly.
               </p>
             )}
           </form>
